@@ -5,28 +5,31 @@ import 'package:travel_cubit_app/Model/data_model.dart';
 import 'app_cubit_states.dart';
 
 class AppCubits extends Cubit<CubitStates> {
-  final DataServices data; 
-  late final places; // 👈 المتغير اللي المحاضر ضافه في السطر 9 عندك
-  
+  final DataServices data;
+  late List<DataModel> places;
+
   AppCubits({required this.data}) : super(InitialState()) {
     emit(WelcomeState());
   }
 
-  void getData() async { // 👈 ضفنا async هنا زي السطر 12 عند المحاضر
+  void getData() async {
+    // 👈 ضفنا async هنا زي السطر 12 عند المحاضر
     try {
       emit(LoadingState());
       places = await data.getInfo(); // 👈 السطر 15 عند المحاضر
-      emit(LoadedState(places)); // 👈 هنا بنباصي الـ places جوه الـ LoadedState عشان الـ UI يقراها بدون أخطاء
+      emit(
+        LoadedState(places),
+      ); // 👈 هنا بنباصي الـ places جوه الـ LoadedState عشان الـ UI يقراها بدون أخطاء
     } catch (e) {
       debugPrint(e.toString());
     }
   }
 
   void detailPage(DataModel data) {
-  emit(DetailState(data));
-}
+    emit(DetailState(data));
+  }
 
-void goHomePage() {
-  emit(LoadedState(places));
-}
+  void goHomePage() {
+    emit(LoadedState(places));
+  }
 }

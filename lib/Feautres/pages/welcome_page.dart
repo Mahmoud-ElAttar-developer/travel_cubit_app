@@ -51,7 +51,7 @@ class _WelcomePageState extends State<WelcomePage> {
                         color: Colors.black54,
                       ),
                       const SizedBox(height: 20),
-                      Container(
+                      SizedBox(
                         width: 250,
                         child: AppText(
                           text:
@@ -65,7 +65,7 @@ class _WelcomePageState extends State<WelcomePage> {
                         onTap: () {
                           BlocProvider.of<AppCubits>(context).getData();
                         },
-                        child: Container(
+                        child: SizedBox(
                           width:
                               200, // العرض الكلي للحاوية عشان تسيب مساحة للزرار يتحرك
                           child: Row(

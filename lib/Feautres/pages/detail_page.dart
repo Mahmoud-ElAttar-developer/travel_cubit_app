@@ -40,6 +40,7 @@ class _DetailPageState extends State<DetailPage> {
                     decoration: BoxDecoration(
                       image: DecorationImage(
                         image: AssetImage("assets/${detailState.place.img}"),
+
                         fit: BoxFit.cover,
                       ), // DecorationImage
                     ), // BoxDecoration
@@ -99,22 +100,24 @@ class _DetailPageState extends State<DetailPage> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                "Details",
+                                detailState.place.name ??
+                                    "", // إضافة ?? "" وحرف T كابيتال
                                 style: TextStyle(
                                   color: AppColors.bigTextColor,
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
-                                ), // TextStyle
-                              ), // Text
+                                ),
+                              ),
+
                               const SizedBox(width: 10),
                               Text(
-                                "\$100",
+                                "\$${detailState.place.price?.toString() ?? "0"}", // تحويل كابيتال T وحل الـ null safety
                                 style: TextStyle(
                                   color: AppColors.mainColor,
                                   fontSize: 24,
                                   fontWeight: FontWeight.bold,
-                                ), // TextStyle
-                              ), // Text
+                                ),
+                              ),
                             ],
                           ), // Row
                           const SizedBox(height: 20),
@@ -126,10 +129,12 @@ class _DetailPageState extends State<DetailPage> {
                               ),
                               const SizedBox(width: 5),
                               AppText(
-                                text: "Cleveland, Ohio",
+                                text:
+                                    detailState.place.location ??
+                                    "", // إضافة الـ null checker هنا
                                 color: AppColors.textColor1,
                                 size: 14,
-                              ), // AppText
+                              ),
                             ],
                           ), // Row
                           const SizedBox(height: 10),
@@ -139,7 +144,8 @@ class _DetailPageState extends State<DetailPage> {
                                 children: List.generate(5, (index) {
                                   return Icon(
                                     Icons.star,
-                                    color: index < gottenStars
+                                    color:
+                                        index < (detailState.place.stars ?? 0)
                                         ? AppColors.starColor
                                         : AppColors.textColor1,
                                   ); // Icon
@@ -147,10 +153,10 @@ class _DetailPageState extends State<DetailPage> {
                               ), // Wrap
                               const SizedBox(width: 10),
                               AppText(
-                                text: "4.5 stars",
+                                text: "${detailState.place.stars}.0 stars",
                                 color: AppColors.textColor1,
                                 size: 14,
-                              ), // AppText
+                              ),
                             ],
                           ), // Row
                           const SizedBox(height: 10),
@@ -170,10 +176,11 @@ class _DetailPageState extends State<DetailPage> {
                           Row(
                             children: [
                               AppText(
-                                text: "number of people in your group",
+                                text:
+                                    "Number of people in your group: ${detailState.place.people}",
                                 color: AppColors.textColor1,
                                 size: 14,
-                              ), // AppText
+                              ),
                             ],
                           ), // Row
                           const SizedBox(height: 10),
@@ -213,10 +220,11 @@ class _DetailPageState extends State<DetailPage> {
                           ),
                           const SizedBox(height: 10),
                           Text(
-                            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+                            detailState.place.description ??
+                                "", // حرف T كابيتال وإضافة ?? ""
                             style: TextStyle(
                               color: AppColors.textColor1,
-                              fontSize: 10,
+                              fontSize: 14,
                               fontWeight: FontWeight.normal,
                             ),
                           ),

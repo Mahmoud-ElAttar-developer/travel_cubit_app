@@ -5,10 +5,8 @@ class MyPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      child: Center(
-        child: Text("My Page"), // تم تعديل النص هنا ليكون مطابقاً لاسم الصفحة
-      ),
+    return Center(
+      child: Text("My Page"), // تم تعديل النص هنا ليكون مطابقاً لاسم الصفحة
     );
   }
 }
